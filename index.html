@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 Calculator Testing Project - Unit Testing & Boundary Analysis</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABhGlDQ1BJQ0MgcHJvZmlsZQAAKJF9kT1Iw0AcxV9TpUUqDnYQcchQnSyIijhKFYtgobQVWnUwufQLmjQkKS6OgmvBwY/FqoOLs64OroIg+AHi5uak6CIl/i8ptIjx4Lgf7+497t4BQr3MNKtrAtB020wl4mImuyoGXxGEhBD6MSox08hkZiEzxcV3fN3Dx9e7KM/yPvfn6FZzJgN8IvEssw2beJ14atM2OO8Th1lRVonPiceNuiBxI9dll984lxwWeGZolmnpnDhMLBa6WO5iVjZU4mniqKJqlC9kXFY4b3FWy1XWvCd/YTCnrSS5TnMYcSwhgSREyKihjAosRGjVSDGRov24h3/I8SfJJZOrDEaOBVShQnL84H/wu1uzMDPuJgVjQOeLbX+MAv5doNWw7e9j226dAP5n4Err+Gt1YO6T9EZHixwBA9vAxXVHU/aAyx1g6EmXTdmR/DQFswW8n9E3ZYHBW6Bvze2ttY/TByBDXaVugINDYKxE2ese7+5t7+3fM+39fgFkaXKcRfq0WgAAAAlwSFlzAAAuIwAALiMBeKU/dgAAAAd0SU1FB+cGCQMqNUNGgZ4AAAAZdEVYdENvbW1lbnQAQ3JlYXRlZCB3aXRoIEdJTVBXgQ4XAAAC8klEQVRYw+2Xv2sTYRjHv0kvt1wDpYJiawi4OIhWLTjqLig4BDf1LxD/AxfdXXBScHEoCDrVWXBxUhCk4G+hQUFBh4pWQVoFpV5NctfH54Y7Lpde0vZCivcDDjnufZ/n/T7v+7zvK0RE/2eTps2BpmkNwzBqhmG4mqa5giD8/mVpmmZblqWbplnTNC0MAuDIaJq2FobhMfzH3wLAyIFQrVYBAIZhAADCMDxM6vU6GGMAAGVZkDkWCoDFxcW9QqFwqVwuc71erxCR7rouAEApBQBYLpdxcHDA5+bm+I0bNziAqyi2LMva39//AADr6+vXm82mMwwGAFBK4TiOQUSsVCowTZPn83n+4sULvn1hYeG3bdvmw8PD/Js9HMcBAKxUKq4QYm9/f/96q9U68R0A4DgOGGOs1+txPp/nS0tL/NWrV/y73Wg0uG3b3LZt7vs+AODw8JBpmjZ2d3dvNJvNk2kBAIQQMAzDBIBsNssLhQJfWVnhq6ur/LfZ7/e5EAILISAEAwCYzWaT2WyWb29vXw+C4PTY0nUdwzAAAFmWpQzDmC0Wi3xxcZGvrKzwnZ0dvuu6XI7BdV2ulOJSSs4YAwAYhpFhjE1tbW3dDoLgdFzDMIJhGAAAWZbLpmnOUkp5Pp/nxWKRr66u8vX1db7rupyIuFIKiUjrup4iIpkxBgAwDGM6mUzObGxs3A2C4Cxc0zQjGAYAQJZlzTAMSimfz+f58vIyv3//Pt/Y2OBEJBFCKKWQUioJIRIAYBjG9EwmM7u+vn4/CIJzcR3HiWAAAEiSZEgSoZTyyWSS5/N5vra2xr148YI3Gg2plCohBCqlZCEEAIDP5/PJZDKZfXB0dDQMw+FiXccRDCGEBAAIISQYhiFTSnm5XObFYpFvbm7yzc1NrrW1NXlwcID1eh0AEEVRjIg4pRQR0TQMo49EIjFydXX1YRRFw0VjjEIIAQCklBIRUQhBKaV8fHycz8/P88ePH/Pnz5/zra0tqZSSnU5HdrvdWBRFcRRF0HV9YHh4eDyVSt0iosuLKaVQCAEAIiJIKRERKaU0mUzGh4aGZq9du3b3v+ZfAAAA//8DALyq1XNGqFNHAAAAAElFTkSuQmCC">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --success-color: #4cc9f0;
+            --danger-color: #f72585;
+            --warning-color: #f8961e;
+            --dark-color: #1e1e2f;
+            --light-color: #f8f9fa;
+            --border-color: #dee2e6;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --card-bg: #ffffff;
+            --text-primary: #2b2d42;
+            --text-secondary: #6c757d;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px 30px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            font-size: 2.5em;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .logo-text h1 {
+            font-size: 2em;
+            color: var(--text-primary);
+        }
+
+        .logo-text p {
+            color: var(--text-secondary);
+            font-size: 0.95em;
+        }
+
+        .test-badge {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 12px 25px;
+            border-radius: 40px;
+            font-weight: bold;
+            box-shadow: var(--shadow);
+        }
+
+        /* Main Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        /* Calculator Section */
+        .calculator-section {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+            font-size: 1.3em;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .calculator-display {
+            background: #1e1e2f;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            color: #00ff9d;
+            font-family: 'Courier New', monospace;
+            text-align: right;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        #calcExpression {
+            font-size: 1.2em;
+            min-height: 30px;
+            color: #8be9fd;
+            word-wrap: break-word;
+        }
+
+        #calcResult {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-top: 10px;
+            word-wrap: break-word;
+            color: #50fa7b;
+        }
+
+        .calc-buttons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+
+        .calc-btn {
+            padding: 18px 10px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #f1f3f5;
+            color: var(--text-primary);
+        }
+
+        .calc-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+
+        .calc-btn.operator {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .calc-btn.function {
+            background: var(--warning-color);
+            color: white;
+        }
+
+        .calc-btn.equals {
+            background: var(--success-color);
+            color: white;
+            grid-column: span 2;
+        }
+
+        .calc-btn.clear {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        /* Test Panel */
+        .test-panel {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .test-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .test-tab {
+            padding: 12px 20px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .test-tab:hover {
+            background: #f1f3f5;
+        }
+
+        .test-tab.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .test-content {
+            min-height: 300px;
+        }
+
+        .test-section {
+            display: none;
+        }
+
+        .test-section.active {
+            display: block;
+        }
+
+        .test-grid {
+            display: grid;
+            gap: 15px;
+        }
+
+        .test-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .test-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .test-card-title {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .test-card-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #4cc9f0;
+            color: white;
+        }
+
+        .badge-warning {
+            background: #f8961e;
+            color: white;
+        }
+
+        .test-input-group {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .test-input {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .test-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background: var(--primary-color);
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .test-btn.small {
+            padding: 5px 15px;
+            font-size: 0.9em;
+        }
+
+        .test-result {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+        }
+
+        .test-result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .test-result.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Test Results Area */
+        .results-area {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .results-stats {
+            display: flex;
+            gap: 20px;
+        }
+
+        .stat-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-circle span {
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .stat-circle small {
+            font-size: 0.7em;
+            opacity: 0.9;
+        }
+
+        .results-log {
+            background: #1e1e2f;
+            border-radius: 15px;
+            padding: 20px;
+            max-height: 200px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            color: #8be9fd;
+        }
+
+        .log-entry {
+            padding: 5px 0;
+            border-bottom: 1px solid #44475a;
+            font-size: 0.9em;
+        }
+
+        .log-entry.success { color: #50fa7b; }
+        .log-entry.error { color: #ff5555; }
+        .log-entry.warning { color: #f1fa8c; }
+
+        /* Boundary Test Matrix */
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .matrix-cell {
+            background: #f1f3f5;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .matrix-cell:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow);
+        }
+
+        .matrix-cell.passed {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+        }
+
+        .matrix-cell.failed {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .calc-buttons {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .matrix-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">🧪</div>
+                <div class="logo-text">
+                    <h1>Calculator Testing Project</h1>
+                    <p>Unit Testing • Boundary Analysis • Error Handling</p>
+                </div>
+            </div>
+            <div class="test-badge">
+                ⚡ Test Coverage: <span id="testCoverage">0/24</span> Tests
+            </div>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="main-grid">
+            <!-- Calculator Section -->
+            <div class="calculator-section">
+                <div class="section-title">
+                    <span>🧮</span>
+                    <h2>Calculator (Desktop Style)</h2>
+                </div>
+
+                <div class="calculator-display">
+                    <div id="calcExpression"></div>
+                    <div id="calcResult">0</div>
+                </div>
+
+                <div class="calc-buttons">
+                    <button class="calc-btn function" onclick="clearCalc()">C</button>
+                    <button class="calc-btn function" onclick="backspace()">⌫</button>
+                    <button class="calc-btn operator" onclick="appendOperator('/')">÷</button>
+                    <button class="calc-btn operator" onclick="appendOperator('*')">×</button>
+                    <button class="calc-btn operator" onclick="appendOperator('-')">−</button>
+                    
+                    <button class="calc-btn" onclick="appendNumber('7')">7</button>
+                    <button class="calc-btn" onclick="appendNumber('8')">8</button>
+                    <button class="calc-btn" onclick="appendNumber('9')">9</button>
+                    <button class="calc-btn operator" onclick="appendOperator('+')">+</button>
+                    <button class="calc-btn function" onclick="calculate()">=</button>
+                    
+                    <button class="calc-btn" onclick="appendNumber('4')">4</button>
+                    <button class="calc-btn" onclick="appendNumber('5')">5</button>
+                    <button class="calc-btn" onclick="appendNumber('6')">6</button>
+                    <button class="calc-btn function" colspan="2" onclick="testLargeNumbers()">10^6</button>
+                    
+                    <button class="calc-btn" onclick="appendNumber('1')">1</button>
+                    <button class="calc-btn" onclick="appendNumber('2')">2</button>
+                    <button class="calc-btn" onclick="appendNumber('3')">3</button>
+                    <button class="calc-btn function" onclick="testDivideByZero()">÷0</button>
+                    
+                    <button class="calc-btn" onclick="appendNumber('0')">0</button>
+                    <button class="calc-btn" onclick="appendDecimal()">.</button>
+                    <button class="calc-btn function" onclick="testBoundary()">±∞</button>
+                    <button class="calc-btn equals" onclick="calculate()">=</button>
+                </div>
+            </div>
+
+            <!-- Test Panel -->
+            <div class="test-panel">
+                <div class="section-title">
+                    <span>🔬</span>
+                    <h2>Test Controls</h2>
+                </div>
+
+                <div class="test-tabs">
+                    <button class="test-tab active" onclick="switchTestTab('unit')">Unit Tests</button>
+                    <button class="test-tab" onclick="switchTestTab('boundary')">Boundary Analysis</button>
+                    <button class="test-tab" onclick="switchTestTab('error')">Error Handling</button>
+                </div>
+
+                <div class="test-content">
+                    <!-- Unit Tests -->
+                    <div class="test-section active" id="unitTests">
+                        <div class="test-grid">
+                            <div class="test-card">
+                                <div class="test-card-header">
+                                    <span class="test-card-title">Basic Operations</span>
+                                    <span class="test-card-badge badge-success">4 Tests</span>
+                                </div>
+                                <div class="test-input-group">
+                                    <input type="text" class="test-input" id="unitTest1" value="2 + 2 = 4">
+                                    <button class="test-btn small" onclick="runUnitTest('2+2', 4, 'addition')">Test</button>
+                                </div>
+                                <div class="test-input-group">
+                                    <input type="text" class="test-input" id="unitTest2" value="5 - 3 = 2">
+                                    <button class="test-btn small" onclick="runUnitTest('5-3', 2, 'subtraction')">Test</button>
+                                </div>
+                                <div class="test-input-group">
+                                    <input type="text" class="test-input" id="unitTest3" value="4 × 3 = 12">
+                                    <button class="test-btn small" onclick="runUnitTest('4*3', 12, 'multiplication')">Test</button>
+                                </div>
+                                <div class="test-input-group">
+                                    <input type="text" class="test-input" id="unitTest4" value="15 ÷ 3 = 5">
+                                    <button class="test-btn small" onclick="runUnitTest('15/3', 5, 'division')">Test</button>
+                                </div>
+                            </div>
+
+                            <div class="test-card">
+                                <div class="test-card-header">
+                                    <span class="test-card-title">Decimal Operations</span>
+                                    <span class="test-card-badge badge-success">4 Tests</span>
+                                </div>
+                                <div class="test-input-group">
+                                    <input type="text" class="test-input" value="0.1 + 0.2 = 0.3">
+                                    <button class="test-btn small" onclick="runUnitTest('0.1+0.2', 0.3, 'decimalAdd')">Test</button>
+                                </div>
+                                <div class="test-input-group">
+                                    <input type="text" class="test-input" value="0.3 - 0.1 = 0.2">
+                                    <button class="test-btn small" onclick="runUnitTest('0.3-0.1', 0.2, 'decimalSub')">Test</button>
+                                </div>
+                                <div class="test-input-group">
+                                    <input type="text" class="test-input" value="0.5 × 0.5 = 0.25">
+                                    <button class="test-btn small" onclick="runUnitTest('0.5*0.5', 0.25, 'decimalMul')">Test</button>
+                                </div>
+                                <div class="test-input-group">
+                                    <input type="text" class="test-input" value="0.6 ÷ 0.2 = 3">
+                                    <button class="test-btn small" onclick="runUnitTest('0.6/0.2', 3, 'decimalDiv')">Test</button>
+                                </div>
+                            </div>
+
+                            <button class="test-btn" onclick="runAllUnitTests()" style="width: 100%;">▶ Run All Unit Tests</button>
+                        </div>
+                    </div>
+
+                    <!-- Boundary Analysis -->
+                    <div class="test-section" id="boundaryTests">
+                        <div class="test-grid">
+                            <div class="test-card">
+                                <div class="test-card-header">
+                                    <span class="test-card-title">Boundary Value Analysis</span>
+                                    <span class="test-card-badge badge-warning">8 Tests</span>
+                                </div>
+                                <div class="matrix-grid">
+                                    <div class="matrix-cell" onclick="testBoundaryValue('min', 0.000001)" id="boundaryMin">
+                                        Min<br>0.000001
+                                    </div>
+                                    <div class="matrix-cell" onclick="testBoundaryValue('max', 999999999)" id="boundaryMax">
+                                        Max<br>999999999
+                                    </div>
+                                    <div class="matrix-cell" onclick="testBoundaryValue('zero', 0)" id="boundaryZero">
+                                        Zero<br>0
+                                    </div>
+                                    <div class="matrix-cell" onclick="testBoundaryValue('negative', -999999999)" id="boundaryNeg">
+                                        Negative<br>-999M
+                                    </div>
+                                    <div class="matrix-cell" onclick="testBoundaryValue('overflow', 1e+308)" id="boundaryOverflow">
+                                        Overflow<br>1e+308
+                                    </div>
+                                    <div class="matrix-cell" onclick="testBoundaryValue('underflow', 1e-308)" id="boundaryUnderflow">
+                                        Underflow<br>1e-308
+                                    </div>
+                                    <div class="matrix-cell" onclick="testBoundaryValue('fraction', 0.3333333)" id="boundaryFraction">
+                                        Repeating<br>0.3333333
+                                    </div>
+                                    <div class="matrix-cell" onclick="testBoundaryValue('irrational', 3.14159)" id="boundaryPi">
+                                        Pi<br>3.14159
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="test-card">
+                                <div class="test-card-header">
+                                    <span class="test-card-title">Large Number Testing</span>
+                                </div>
+                                <div class="test-input-group">
+                                    <input type="text" class="test-input" id="largeNum1" value="1000000">
+                                    <input type="text" class="test-input" id="largeNum2" value="1000000">
+                                    <button class="test-btn small" onclick="testLargeOperation()">Test ×</button>
+                                </div>
+                                <div id="largeResult" class="test-result"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Error Handling -->
+                    <div class="test-section" id="errorTests">
+                        <div class="test-grid">
+                            <div class="test-card">
+                                <div class="test-card-header">
+                                    <span class="test-card-title">Divide by Zero Tests</span>
+                                    <span class="test-card-badge badge-warning">3 Tests</span>
+                                </div>
+                                <button class="test-btn" onclick="testDivideByZero('5/0')" style="margin-bottom: 10px;">Test: 5 ÷ 0</button>
+                                <button class="test-btn" onclick="testDivideByZero('0/0')" style="margin-bottom: 10px;">Test: 0 ÷ 0</button>
+                                <button class="test-btn" onclick="testDivideByZero('-5/0')">Test: -5 ÷ 0</button>
+                            </div>
+                            
+                            <div class="test-card">
+                                <div class="test-card-header">
+                                    <span class="test-card-title">Invalid Input Tests</span>
+                                    <span class="test-card-badge badge-warning">3 Tests</span>
+                                </div>
+                                <button class="test-btn" onclick="testInvalidInput('2++2')" style="margin-bottom: 10px;">Multiple Operators</button>
+                                <button class="test-btn" onclick="testInvalidInput('2..5')" style="margin-bottom: 10px;">Multiple Decimals</button>
+                                <button class="test-btn" onclick="testInvalidInput('abc')">Letters Input</button>
+                            </div>
+                            
+                            <div class="test-card">
+                                <div class="test-card-header">
+                                    <span class="test-card-title">Overflow Tests</span>
+                                </div>
+                                <button class="test-btn" onclick="testOverflow()">Test Overflow</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Area -->
+        <div class="results-area">
+            <div class="results-header">
+                <h3>📋 Test Results Log</h3>
+                <div class="results-stats">
+                    <div class="stat-circle">
+                        <span id="passedTests">0</span>
+                        <small>Passed</small>
+                    </div>
+                    <div class="stat-circle">
+                        <span id="failedTests">0</span>
+                        <small>Failed</small>
+                    </div>
+                </div>
+            </div>
+            <div class="results-log" id="testLog">
+                <div class="log-entry">⚡ Test session started. Click any test to begin...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Calculator State
+        let currentExpression = '';
+        let currentResult = '0';
+        let passedTests = 0;
+        let failedTests = 0;
+        let testLog = [];
+
+        // Initialize
+        function init() {
+            updateDisplay();
+            loadTestResults();
+        }
+
+        // Calculator Functions
+        function appendNumber(num) {
+            currentExpression += num;
+            updateDisplay();
+        }
+
+        function appendOperator(op) {
+            if (currentExpression && !isOperatorLast()) {
+                currentExpression += op;
+                updateDisplay();
+            }
+        }
+
+        function appendDecimal() {
+            const parts = currentExpression.split(/[\+\-\*\/]/);
+            const lastPart = parts[parts.length - 1];
+            if (!lastPart.includes('.')) {
+                currentExpression += currentExpression ? '.' : '0.';
+                updateDisplay();
+            }
+        }
+
+        function clearCalc() {
+            currentExpression = '';
+            currentResult = '0';
+            updateDisplay();
+        }
+
+        function backspace() {
+            currentExpression = currentExpression.slice(0, -1);
+            updateDisplay();
+        }
+
+        function isOperatorLast() {
+            return /[\+\-\*\/]$/.test(currentExpression);
+        }
+
+        function calculate() {
+            try {
+                if (!currentExpression) return;
+                
+                // Replace × with * and ÷ with /
+                let expr = currentExpression.replace(/×/g, '*').replace(/÷/g, '/');
+                
+                // Check for division by zero
+                if (expr.includes('/0')) {
+                    handleDivideByZero(expr);
+                    return;
+                }
+                
+                // Evaluate
+                let result = eval(expr);
+                
+                // Handle floating point precision
+                if (Math.abs(result) < 1e-10) result = 0;
+                if (Number.isFinite(result)) {
+                    currentResult = result.toString();
+                } else {
+                    throw new Error('Overflow or invalid result');
+                }
+                
+                updateDisplay();
+                addToLog('info', `Calculation: ${currentExpression} = ${currentResult}`);
+            } catch (error) {
+                currentResult = 'Error';
+                updateDisplay();
+                addToLog('error', `Calculation error: ${error.message}`);
+            }
+        }
+
+        function updateDisplay() {
+            document.getElementById('calcExpression').textContent = currentExpression || ' ';
+            document.getElementById('calcResult').textContent = currentResult;
+        }
+
+        // Test Functions
+        function runUnitTest(expression, expected, testName) {
+            try {
+                // Replace × with * and ÷ with /
+                let expr = expression.replace(/×/g, '*').replace(/÷/g, '/');
+                
+                // Check for division by zero
+                if (expr.includes('/0') && !expr.includes('/0.')) {
+                    handleDivideByZero(expr);
+                    return;
+                }
+                
+                let result = eval(expr);
+                
+                // Handle floating point precision
+                if (Math.abs(result - expected) < 0.000001) {
+                    passedTests++;
+                    updateTestStats();
+                    addToLog('success', `✓ ${testName} passed: ${expression} = ${expected}`);
+                    
+                    // Update calculator display
+                    currentExpression = expression;
+                    currentResult = expected.toString();
+                    updateDisplay();
+                } else {
+                    failedTests++;
+                    updateTestStats();
+                    addToLog('error', `✗ ${testName} failed: Expected ${expected}, got ${result}`);
+                }
+            } catch (error) {
+                failedTests++;
+                updateTestStats();
+                addToLog('error', `✗ ${testName} error: ${error.message}`);
+            }
+            
+            updateTestCoverage();
+        }
+
+        function runAllUnitTests() {
+            // Reset test counts for unit tests only
+            passedTests = 0;
+            failedTests = 0;
+            
+            // Run all unit tests
+            runUnitTest('2+2', 4, 'Addition');
+            runUnitTest('5-3', 2, 'Subtraction');
+            runUnitTest('4*3', 12, 'Multiplication');
+            runUnitTest('15/3', 5, 'Division');
+            runUnitTest('0.1+0.2', 0.3, 'Decimal Addition');
+            runUnitTest('0.3-0.1', 0.2, 'Decimal Subtraction');
+            runUnitTest('0.5*0.5', 0.25, 'Decimal Multiplication');
+            runUnitTest('0.6/0.2', 3, 'Decimal Division');
+            
+            addToLog('info', '🏁 All unit tests completed');
+        }
+
+        function testBoundaryValue(type, value) {
+            try {
+                let testExpr = `${value} + ${value}`;
+                let result = eval(testExpr);
+                
+                // Mark cell based on result
+                let cell = document.getElementById(`boundary${type.charAt(0).toUpperCase() + type.slice(1)}`);
+                
+                if (Number.isFinite(result) && !isNaN(result)) {
+                    cell.className = 'matrix-cell passed';
+                    passedTests++;
+                    addToLog('success', `✓ Boundary test (${type}) passed: ${value} + ${value} = ${result}`);
+                } else {
+                    cell.className = 'matrix-cell failed';
+                    failedTests++;
+                    addToLog('error', `✗ Boundary test (${type}) failed: ${value} produced ${result}`);
+                }
+                
+                // Update calculator
+                currentExpression = `${value} + ${value}`;
+                currentResult = result.toString();
+                updateDisplay();
+            } catch (error) {
+                let cell = document.getElementById(`boundary${type.charAt(0).toUpperCase() + type.slice(1)}`);
+                cell.className = 'matrix-cell failed';
+                failedTests++;
+                addToLog('error', `✗ Boundary test (${type}) error: ${error.message}`);
+            }
+            
+            updateTestStats();
+            updateTestCoverage();
+        }
+
+        function testDivideByZero(expression) {
+            try {
+                let expr = expression.replace(/÷/g, '/');
+                let result = eval(expr);
+                
+                // If we get here, division by zero wasn't caught
+                failedTests++;
+                addToLog('error', `✗ Division by zero test failed: ${expression} returned ${result} instead of error`);
+            } catch (error) {
+                passedTests++;
+                addToLog('success', `✓ Division by zero correctly handled: ${expression} → ${error.message}`);
+            }
+            
+            // Show in calculator
+            currentExpression = expression;
+            currentResult = 'Error: Division by zero';
+            updateDisplay();
+            updateTestStats();
+            updateTestCoverage();
+        }
+
+        function handleDivideByZero(expression) {
+            currentResult = 'Cannot divide by zero';
+            updateDisplay();
+            addToLog('warning', `⚠ Division by zero attempted: ${expression}`);
+        }
+
+        function testLargeNumbers() {
+            let large1 = 1000000;
+            let large2 = 1000000;
+            let result = large1 * large2;
+            
+            currentExpression = `${large1} × ${large2}`;
+            currentResult = result.toString();
+            updateDisplay();
+            
+            addToLog('info', `Large number test: ${large1} × ${large2} = ${result}`);
+            
+            if (result === 1000000000000) {
+                passedTests++;
+                addToLog('success', '✓ Large number multiplication correct');
+            }
+            
+            updateTestStats();
+        }
+
+        function testLargeOperation() {
+            let num1 = parseFloat(document.getElementById('largeNum1').value) || 0;
+            let num2 = parseFloat(document.getElementById('largeNum2').value) || 0;
+            let result = num1 * num2;
+            
+            let resultDiv = document.getElementById('largeResult');
+            resultDiv.className = 'test-result success';
+            resultDiv.textContent = `Result: ${num1} × ${num2} = ${result}`;
+            
+            currentExpression = `${num1} × ${num2}`;
+            currentResult = result.toString();
+            updateDisplay();
+            
+            if (Number.isFinite(result)) {
+                passedTests++;
+                addToLog('success', `✓ Large number test: ${num1} × ${num2} = ${result}`);
+            } else {
+                failedTests++;
+                addToLog('error', `✗ Large number test produced overflow`);
+            }
+            
+            updateTestStats();
+        }
+
+        function testInvalidInput(input) {
+            try {
+                currentExpression = input;
+                let expr = input.replace(/×/g, '*').replace(/÷/g, '/');
+                let result = eval(expr);
+                
+                failedTests++;
+                addToLog('error', `✗ Invalid input test failed: "${input}" should cause error but returned ${result}`);
+            } catch (error) {
+                passedTests++;
+                addToLog('success', `✓ Invalid input correctly handled: "${input}" → ${error.message}`);
+            }
+            
+            currentResult = 'Invalid input';
+            updateDisplay();
+            updateTestStats();
+        }
+
+        function testOverflow() {
+            try {
+                let result = 1e308 * 2; // This should overflow
+                
+                failedTests++;
+                addToLog('error', `✗ Overflow test failed: 1e308 × 2 returned ${result} instead of overflow`);
+            } catch (error) {
+                passedTests++;
+                addToLog('success', `✓ Overflow correctly handled: ${error.message}`);
+            }
+            
+            updateTestStats();
+        }
+
+        // Test Management Functions
+        function switchTestTab(tabName) {
+            // Update tabs
+            document.querySelectorAll('.test-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update content
+            document.querySelectorAll('.test-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(tabName + 'Tests').classList.add('active');
+        }
+
+        function addToLog(type, message) {
+            const logDiv = document.getElementById('testLog');
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            
+            let timestamp = new Date().toLocaleTimeString();
+            entry.textContent = `[${timestamp}] ${message}`;
+            
+            logDiv.insertBefore(entry, logDiv.firstChild);
+            
+            // Keep only last 20 entries
+            while (logDiv.children.length > 20) {
+                logDiv.removeChild(logDiv.lastChild);
+            }
+        }
+
+        function updateTestStats() {
+            document.getElementById('passedTests').textContent = passedTests;
+            document.getElementById('failedTests').textContent = failedTests;
+        }
+
+        function updateTestCoverage() {
+            let total = passedTests + failedTests;
+            document.getElementById('testCoverage').textContent = `${passedTests}/${total}`;
+            
+            // Save to localStorage
+            saveTestResults();
+        }
+
+        function saveTestResults() {
+            let results = {
+                passed: passedTests,
+                failed: failedTests,
+                timestamp: new Date().toISOString()
+            };
+            localStorage.setItem('calculatorTestResults', JSON.stringify(results));
+        }
+
+        function loadTestResults() {
+            let saved = localStorage.getItem('calculatorTestResults');
+            if (saved) {
+                let results = JSON.parse(saved);
+                passedTests = results.passed || 0;
+                failedTests = results.failed || 0;
+                updateTestStats();
+                updateTestCoverage();
+            }
+        }
+
+        // Initialize on load
+        window.onload = init;
+    </script>
+</body>
+</html>
